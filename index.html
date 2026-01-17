@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+html, body{
+  height:100%;
+  background:#05000a;
+  color:white;
+  scroll-snap-type:y mandatory;
+  scroll-behavior:smooth;
+}
+
+/* SECTION */
+.section{
+  height:100vh;
+  scroll-snap-align:start;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* IMAGE */
+.section img{
+  width:280px;
+  max-width:90%;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(255,0,150,0.4);
+  margin-bottom:20px;
+  animation: fadeIn 1.5s ease;
+}
+
+h1{
+  font-size:2rem;
+  margin-bottom:10px;
+}
+
+p{
+  opacity:0.9;
+  font-size:1.1rem;
+}
+
+/* DARK GLOW */
+.glow{
+  text-shadow:0 0 10px #ff4da6, 0 0 20px #ff1a8c;
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  z-index:100;
+}
+
+.mouse{
+  width:24px;
+  height:40px;
+  border:2px solid white;
+  border-radius:20px;
+  margin:8px auto;
+  position:relative;
+}
+
+.wheel{
+  width:5px;
+  height:10px;
+  background:white;
+  border-radius:5px;
+  position:absolute;
+  top:8px;
+  left:50%;
+  transform:translateX(-50%);
+  animation: scroll 1.2s infinite;
+}
+
+@keyframes scroll{
+  0%{opacity:1; top:8px;}
+  100%{opacity:0; top:20px;}
+}
+
+/* Fade */
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+/* END HEARTS */
+.heart{
+  position:absolute;
+  color:#ff4da6;
+  font-size:20px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-200px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SCROLL -->
+<div class="scroll-indicator" id="scrollHint">
+  <div>Scroll</div>
+  <div class="mouse"><div class="wheel"></div></div>
+</div>
+
+<!-- SLIDES -->
+<section class="section">
+  <img src="img1.jpg">
+  <h1 class="glow">Hey You ❤️</h1>
+  <p>Scroll slowly… this is for you</p>
+</section>
+
+<section class="section">
+  <img src="img2.jpg">
+  <h1 class="glow">Memories ✨</h1>
+  <p>Every moment with you feels special</p>
+</section>
+
+<section class="section">
+  <img src="img3.jpg">
+  <h1 class="glow">Feelings 💖</h1>
+  <p>Some feelings can't be explained</p>
+</section>
+
+<section class="section" id="last">
+  <img src="img4.jpg">
+  <h1 class="glow">Forever 🌙</h1>
+  <p>You mean everything to me</p>
+</section>
+
+<script>
+const music = document.getElementById("music");
+const hint = document.getElementById("scrollHint");
+let ended = false;
+
+window.addEventListener("scroll", () => {
+  if (window.scrollY > 50) hint.style.display = "none";
+
+  const last = document.getElementById("last");
+  const rect = last.getBoundingClientRect();
+
+  if (rect.top <= window.innerHeight && !ended) {
+    ended = true;
+    endingEffect();
+  }
+});
+
+function endingEffect(){
+  // hearts
+  for(let i=0;i<20;i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100+"%";
+    heart.style.bottom = "0px";
+    heart.style.fontSize = (15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),4000);
+  }
+
+  // music fade
+  let vol = 1;
+  let fade = setInterval(()=>{
+    if(vol>0.05){
+      vol -= 0.05;
+      music.volume = vol;
+    }else{
+      clearInterval(fade);
+      music.pause();
+      setTimeout(()=>{
+        window.scrollTo({top:0, behavior:"smooth"});
+      },1500);
+    }
+  },150);
+}
+</script>
+
+</body>
+</html>
